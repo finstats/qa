@@ -73,9 +73,9 @@ pub struct Face {
 }
 
 impl Face {
-    pub fn load(path: &str, size: f32) -> crate::Result<Face> {
-        let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
-        let font = FontVec::try_from_vec(bytes).map_err(|e| format!("{path}: {e}"))?;
+    /// A font the tool carries (`include_bytes!`), so the demo data needs no font installed on the machine.
+    pub fn from_bytes(name: &str, bytes: &[u8], size: f32) -> crate::Result<Face> {
+        let font = FontVec::try_from_vec(bytes.to_vec()).map_err(|e| format!("{name}: {e}"))?;
         let em = font.units_per_em().ok_or("a font without units per em")?;
         let scale = PxScale::from(size * font.height_unscaled() / em);
         Ok(Face { font, scale, size })

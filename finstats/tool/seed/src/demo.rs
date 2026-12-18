@@ -491,7 +491,10 @@ fn posters(cache: &Path) -> Result {
     draw::in_parallel(&all, |p| p.draw(&fonts, cache))
 }
 
-const FONTS: &str = "/usr/share/fonts/noto/";
+// The posters' fonts travel with the tool (fonts/, SIL Open Font License, LICENSE-Noto.txt beside them): a font found by
+// a system path is on one distribution and not another, and GitHub's runner had none of them.
+const SERIF_DISPLAY_BLACK: &[u8] = include_bytes!("../fonts/NotoSerifDisplay-Black.ttf");
+const SANS_BOLD: &[u8] = include_bytes!("../fonts/NotoSans-Bold.ttf");
 
 struct Fonts {
     title_big: Face,
@@ -502,9 +505,9 @@ struct Fonts {
 impl Fonts {
     fn load() -> Result<Fonts> {
         Ok(Fonts {
-            title_big: Face::load(&format!("{FONTS}NotoSerifDisplay-Black.ttf"), 64.0)?,
-            title_small: Face::load(&format!("{FONTS}NotoSerifDisplay-Black.ttf"), 52.0)?,
-            subtitle: Face::load(&format!("{FONTS}NotoSans-Bold.ttf"), 22.0)?,
+            title_big: Face::from_bytes("NotoSerifDisplay-Black.ttf", SERIF_DISPLAY_BLACK, 64.0)?,
+            title_small: Face::from_bytes("NotoSerifDisplay-Black.ttf", SERIF_DISPLAY_BLACK, 52.0)?,
+            subtitle: Face::from_bytes("NotoSans-Bold.ttf", SANS_BOLD, 22.0)?,
         })
     }
 }
