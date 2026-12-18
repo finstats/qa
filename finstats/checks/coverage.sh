@@ -8,7 +8,7 @@
 # is not part of the everyday gate; run it after adding checks, and before a release.
 set -uo pipefail
 
-ROOT="$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.."
+ROOT="${QA_ROOT:-$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # through the qa link: no path with /.. after it
 ROOT="$(builtin cd "$ROOT" && pwd)"
 QA="$ROOT/qa"
 QA_TOOLS="${QA_TOOLS:-$QA/tool/target/release}"

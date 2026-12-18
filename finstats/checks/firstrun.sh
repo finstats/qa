@@ -6,7 +6,7 @@
 # already knows its Jellyfin. Its own data directory, its own ports, its own pretend Jellyfin.
 set -uo pipefail
 
-ROOT="$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.."
+ROOT="${QA_ROOT:-$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # through the qa link: no path with /.. after it
 QA_TOOLS="${QA_TOOLS:-$ROOT/qa/tool/target/release}"   # the suite's Rust tools: qa-mock, qa-check
 BIN="${QA_BIN:-$ROOT/target/release/finstats}"
 PORT="${QA_FIRST_APP_PORT:-8391}"

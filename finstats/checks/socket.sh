@@ -16,7 +16,7 @@
 #     stay, as short as still catches the bug they are about, and they are what the wall time is.
 set -uo pipefail
 
-ROOT="$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.."
+ROOT="${QA_ROOT:-$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # through the qa link: no path with /.. after it
 QA_TOOLS="${QA_TOOLS:-$ROOT/qa/tool/target/release}"   # the suite's Rust tools: qa-mock, qa-check
 BIN="${QA_BIN:-$ROOT/target/release/finstats}"
 BASE_APP="${QA_SOCK_APP_PORT:-8291}"

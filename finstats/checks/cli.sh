@@ -5,7 +5,7 @@
 # No server and no ports: each case runs the binary against a data folder of its own and looks at what it left.
 set -uo pipefail
 
-ROOT="$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.."
+ROOT="${QA_ROOT:-$(builtin cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # through the qa link: no path with /.. after it
 BIN="${QA_BIN:-$ROOT/target/release/finstats}"
 fail=0
 WORK=""
