@@ -50,7 +50,7 @@ check "README.md's Languages section and .github/languages.svg are what tools/ma
 check "every route in api.rs is described in the docs repository's HTTP API page" "$T/qa-check" routes "$ROOT"
 check "every route, and every permission, is exercised by this suite" "$T/qa-check" covered "$ROOT"
 
-check "the release workflow is valid YAML with its four jobs in order" "$T/qa-check" workflow "$ROOT"
+check "the release workflow is valid YAML with its jobs in order, and QA allowed to fail" "$T/qa-check" workflow "$ROOT"
 check "docs point at the image this repository publishes, not at a local tag" "$T/qa-check" docs-image "$ROOT"
 check "a clean checkout contains everything the Dockerfile copies" bash -c 'for p in Cargo.toml Cargo.lock CHANGELOG.md docker-entrypoint.sh src/main.rs web/index.html web/assets/app.css build.rs ui/package.json ui/package-lock.json ui/build.mjs ui/src/main.ts; do git ls-files --error-unmatch "$p" >/dev/null || exit 1; done'
 

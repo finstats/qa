@@ -239,18 +239,28 @@ pub fn tags(root: &Path) -> Outcome {
     if missing.is_empty() { Ok(String::new()) } else { Err(format!("no tag for {:?}", missing)) }
 }
 
-/// The release workflow is valid YAML with its five jobs in order, and its permissions are the
+/// The release workflow is valid YAML with its six jobs in order (the QA suite's allowed to fail), and its permissions are the
 /// narrow ones: read by default, write only where a job publishes.
 pub fn workflow(root: &Path) -> Outcome {
     use serde_yaml_ng::Value as Y;
     let d: Y = serde_yaml_ng::from_str(&read(root.join(".github/workflows/docker.yml"))?).map_err(|e| format!("not YAML: {e}"))?;
     let jobs = d.get("jobs").and_then(Y::as_mapping).ok_or("no jobs")?;
     let names: Vec<&str> = jobs.keys().filter_map(Y::as_str).collect();
-    if names != ["test", "build", "publish", "release", "prerelease"] {
+    if names != ["test", "qa", "build", "publish", "release", "prerelease"] {
         return Err(format!("jobs are {names:?}"));
     }
     let s = |v: Option<&Y>| v.and_then(Y::as_str).map(String::from);
     let job = |n: &str| jobs.get(n);
+    // The QA suite reports and never holds anything back (the owner's decision, 2026-12-18: a feature lands before its
+    // checks do): allowed to fail, needing nothing, needed by nothing, and with no permission beyond the default.
+    let qa = job("qa");
+    let needed = jobs.values().any(|j| j.get("needs").is_some_and(|n| s(Some(n)).as_deref() == Some("qa") || n.as_sequence().is_some_and(|l| l.iter().any(|x| x.as_str() == Some("qa")))));
+    if qa.and_then(|j| j.get("continue-on-error")).and_then(Y::as_bool) != Some(true)
+        || qa.is_some_and(|j| j.get("needs").is_some() || j.get("permissions").is_some())
+        || needed
+    {
+        return Err("the qa job is allowed to fail, needs nothing, is needed by nothing and asks for no permission".into());
+    }
     if s(job("build").and_then(|j| j.get("needs"))).as_deref() != Some("test")
         || s(job("publish").and_then(|j| j.get("needs"))).as_deref() != Some("build")
         || s(job("release").and_then(|j| j.get("needs"))).as_deref() != Some("publish")
