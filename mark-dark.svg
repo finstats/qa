@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 12 40 40" role="img" aria-label="Quality Assurance">
+  <title>Quality Assurance</title>
+  <defs>
+    <linearGradient id="mark" x1="17" y1="13" x2="54" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecff8f"/>
+      <stop offset="1" stop-color="#9ccc1a"/>
+    </linearGradient>
+    <clipPath id="tri"><path d="M17 14 51 32 17 50Z"/></clipPath>
+  </defs>
+  <!-- The play triangle filled with hazard tape, edged like a sign on a building site. -->
+  <g clip-path="url(#tri)">
+    <g fill="url(#mark)" transform="rotate(35 32 32)">
+      <rect x="-30" y="-20" width="4.6" height="110"/>
+      <rect x="-21" y="-20" width="4.6" height="110"/>
+      <rect x="-12" y="-20" width="4.6" height="110"/>
+      <rect x="-3" y="-20" width="4.6" height="110"/>
+      <rect x="6" y="-20" width="4.6" height="110"/>
+      <rect x="15" y="-20" width="4.6" height="110"/>
+      <rect x="24" y="-20" width="4.6" height="110"/>
+      <rect x="33" y="-20" width="4.6" height="110"/>
+      <rect x="42" y="-20" width="4.6" height="110"/>
+      <rect x="51" y="-20" width="4.6" height="110"/>
+      <rect x="60" y="-20" width="4.6" height="110"/>
+      <rect x="69" y="-20" width="4.6" height="110"/>
+    </g>
+  </g>
+  <path d="M17 14 51 32 17 50Z" fill="none" stroke="url(#mark)" stroke-width="3" stroke-linejoin="round"/>
+</svg>

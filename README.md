@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.svg" width="88" height="88" alt=""></p>
+
 # Quality Assurance
 
 The test suites of [FinStats](https://github.com/finstats/finstats), [FinUI](https://github.com/finstats/finui) and
