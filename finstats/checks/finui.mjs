@@ -38,7 +38,7 @@ await check('its own QA passes (finui/qa/run.sh): the registry matches the files
 });
 await check('its checks and tests are not in what it publishes: the repository ignores qa/ and has no test/ or tools/check.mjs', async () => {
   for (const f of ['test', 'tools/check.mjs']) assert(!fs.existsSync(path.join(DIR, f)), `${DIR}/${f} exists`);
-  const r = spawnSync('git', ['-C', DIR, 'check-ignore', '-q', 'qa/run.sh'], { encoding: 'utf8' });
+  const r = spawnSync('git', ['-C', DIR, 'check-ignore', '-q', 'qa'], { encoding: 'utf8' });
   assert(r.status === 0, 'FinUI does not ignore qa/');
 });
 await check('finstats is built with this FinUI: Cargo.lock names the commit checked out here, which is pushed, and nothing is changed on top of it', async () => {

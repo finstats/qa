@@ -24,7 +24,7 @@ await check('its own QA passes (finmotion/qa/run.sh): the rule checker, the spri
 });
 await check('its tests are not in what it publishes: the repository ignores qa/ and has no test/', async () => {
   assert(!fs.existsSync(path.join(DIR, 'test')), `${DIR}/test exists`);
-  const r = spawnSync('git', ['-C', DIR, 'check-ignore', '-q', 'qa/run.sh'], { encoding: 'utf8' });
+  const r = spawnSync('git', ['-C', DIR, 'check-ignore', '-q', 'qa'], { encoding: 'utf8' });
   assert(r.status === 0, 'FinMotion does not ignore qa/');
 });
 
