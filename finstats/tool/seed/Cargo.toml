@@ -1,0 +1,22 @@
+[package]
+name = "qa-seed"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "qa-seed"
+path = "src/main.rs"
+
+[dependencies]
+ab_glyph = "0.2.32"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
+md-5 = "0.11"
+rusqlite = { version = "0.44", features = ["bundled"] }
+sha2 = "0.11"
+
+[dev-dependencies]
+# Only to read back what `qa-seed mmdb` writes, with the crate (and version) finstats reads it with.
+maxminddb = "0.33.0"
+serde = { version = "1", features = ["derive"] }

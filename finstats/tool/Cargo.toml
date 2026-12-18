@@ -1,0 +1,11 @@
+# The QA suite's own tools, in Rust: one binary per job, built by run.sh before any stage starts.
+#   qa-check  the static rules (what checks/*.py and the inline Python in static.sh were), JSON helpers for the shell stages
+#   qa-seed   the generated demo data and the per-instance seeds (what fixtures/*.py were)
+#   qa-mock   the pretend Jellyfin, Sonarr/Radarr/Seerr and notification sink (what fixtures/mock-*.mjs were)
+#   qa-load   many clients at once against one finstats: the torture stage's write storm, the capacity stages' load
+[workspace]
+members = ["check", "seed", "mock", "load"]
+resolver = "3"
+
+[profile.release]
+debug = false

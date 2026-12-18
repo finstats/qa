@@ -1,0 +1,9 @@
+{
+  "name": "finui-qa",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "puppeteer-core": "26.2.0"
+  }
+}

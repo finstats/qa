@@ -1,0 +1,2 @@
+# Each suite keeps its own ignores (finstats/.gitignore and so on). This is for what an editor or a system leaves behind.
+.DS_Store

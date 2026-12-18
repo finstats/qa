@@ -1,0 +1,14 @@
+# Generated demo data: ~130 MB, and rebuilt on demand by `qa/run.sh --fresh <stage>`.
+/.cache/
+
+# Installed, not committed. `npm install` restores it; the version is pinned in package.json.
+/node_modules/
+
+# Run logs and measurements describe the machine they ran on (its hardware, its paths), so they stay local.
+/logs/
+
+# Python bytecode cache.
+__pycache__/
+
+# The Rust tools build here; run.sh rebuilds them when a source changes.
+/tool/target/
