@@ -92,9 +92,13 @@ if [ -n "$QA_REPO" ]; then
   # This suite is public too, so the live database's values may not reach it either.
   if [ -f "$ROOT/data/finstats.db" ]; then check "no value from the live database in this suite's files or commit messages" "$T/qa-check" privacy "$QA_REPO" "$ROOT/data/finstats.db"; fi
   check "conventional commit subjects" bash -c '! git -C "$0" log --format=%s | grep -vE "^(feat|fix|docs|chore|refactor|perf|test|style|build|ci)(\([a-z0-9-]+\))?!?: .+"' "$QA"
-  # A check that exists only on one disk protects nobody else.
-  # Not in CI, whose checkout is of a pushed commit and has no branch to compare with.
-  [ -n "${CI:-}" ] || check "nothing uncommitted, and nothing unpushed" bash -c '[ -z "$(git -C "$0" status --porcelain)" ] && [ -z "$(git -C "$0" log @{u}.. --oneline 2>&1)" ]' "$QA"
+  # Not in CI, whose checkouts are of pushed commits and have no branch to compare with.
+  [ -n "${CI:-}" ] || check "nothing uncommitted in the QA repository" bash -c '[ -z "$(git -C "$0" status --porcelain)" ]' "$QA"
+  # The QA repository is pushed right after finstats, never ahead of it (the owner, 2026-12-18): while finstats' branch
+  # has commits GitHub does not, the checks that go with them wait too; once it is pushed, so must they be.
+  if [ -z "${CI:-}" ] && git -C "$ROOT" rev-parse -q --verify '@{u}' >/dev/null 2>&1 && [ -z "$(git -C "$ROOT" log '@{u}..' --oneline)" ]; then
+    check "finstats is pushed, so the QA repository is too" bash -c '[ -z "$(git -C "$0" log @{u}.. --oneline 2>&1)" ]' "$QA"
+  fi
 fi
 
 exit $fail
