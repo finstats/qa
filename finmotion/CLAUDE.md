@@ -13,4 +13,4 @@ checkout, which ignores `/qa`.
   rule checker and the tests. `*-browser.test.mjs` run in `test/lab/`'s page, each test on Preact and on React 19: look at
   frames and at what is moving, never only at the end, and redraw the component while it moves.
 - **Git**: conventional-commit subjects with a scope where one fits (`test(core):`, `test(toggle):`), no LLM attribution of
-  any kind, one logical change per commit, one identity. Commits are made in the QA repository; the scope says the test.
+  any kind, one logical change per commit, one identity. Commits are made in the QA repository; the scope says the test. Never pushed while work is in progress: the QA repository is pushed right after the owner pushes the project it checks, so what GitHub holds of the two matches.

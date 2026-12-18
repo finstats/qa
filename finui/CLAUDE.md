@@ -19,4 +19,4 @@ FinUI checkout, which ignores `/qa`.
 - `test/addresses.mjs` lists the addresses a link may and may not have, for FinStats' own guard as well.
 - `run.sh` runs them all, installing FinUI's and this folder's packages (`package.json`: jsdom, puppeteer-core) when missing.
 - **Git**: conventional-commit subjects with a scope where one fits (`test(toast):`, `feat(check):`), no LLM attribution of
-  any kind, one logical change per commit, one identity. Commits are made in the QA repository; the scope says the check.
+  any kind, one logical change per commit, one identity. Commits are made in the QA repository; the scope says the check. Never pushed while work is in progress: the QA repository is pushed right after the owner pushes the project it checks, so what GitHub holds of the two matches.

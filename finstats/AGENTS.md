@@ -68,11 +68,15 @@ one, with one difference at the end.
 - **Commit as work lands**, not in one heap at the end.
 - **One commit identity**: the repository's usual author; do not introduce a second.
 - **Commits are made in the QA repository** (the link reaches it: `git -C qa add <paths> && git -C qa commit`), with
-  the stage or check as the scope. Pushing is asked for, as in finstats.
+  the stage or check as the scope.
+- **Pushing follows finstats, never leads it** (the owner, 2026-12-18): nothing here is pushed while work is in
+  progress. Once the owner has pushed finstats, push the QA repository's commits right after, without asking again, so
+  the checks on GitHub match the code on GitHub. The one exception: a check that shows an embargoed security finding
+  stays unpushed until the fix is released.
 
 `checks/static.sh` polices these for finstats *and* for this repository: attribution, one identity,
-conventional subjects, no value from the live database, and that nothing is left uncommitted or
-unpushed.
+conventional subjects, no value from the live database, nothing left uncommitted, and, once finstats' branch is
+pushed, nothing in the QA repository left unpushed.
 
 ## Commands
 

@@ -41,6 +41,9 @@ stage) and how its checks are written.
   database, when a checkout has one, and fails if any of its values appears in a tracked file or commit message here.
 - **Test-first.** A change to a project starts with a check here (or a unit test there) seen to fail for the right
   reason. A bug fixed gets the check that would have caught it. A check is never deleted to make the bar green.
+- **Pushing follows the projects**: nothing here is pushed while work is in progress. When a project is pushed to
+  GitHub, the commits that check it are pushed right after, so the checks on GitHub match the code there. A check that
+  shows an embargoed security finding waits until its fix is released.
 - **Commits**: conventional subjects with the folder's stage or check as the scope (`test(api):`, `fix(socket):`,
   `feat(check):`), one logical change each, and no AI attribution of any kind.
 - Run logs, generated data, installed packages and built tools are not committed; each folder's `.gitignore` says which.
